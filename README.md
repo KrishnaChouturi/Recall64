@@ -6,9 +6,9 @@ I designed a pocket chess trainer around a Raspberry Pi Pico H. Through KiCad, I
 
 [**Play in your browser**](https://krishnachouturi.github.io/recall64/) · [Run the Wokwi prototype](https://wokwi.com/projects/483855438262016001) · [Build your own](hardware/README.md) · [One-page overview](docs/Recall64.pdf)
 
-| Wokwi simulation | The working breadboard |
-|:---:|:---:|
-| [<img src="docs/images/wokwi.webp" width="440" alt="Wokwi simulation with four color-coded buttons, a Pico and the OLED set to Combined, Easy, Both">](https://wokwi.com/projects/483855438262016001) | <img src="docs/images/breadboard.webp" width="440" alt="My USB-powered Pico H, four switches and OLED running Recall64 on a breadboard"> |
+| Wokwi simulation | The working breadboard | One round in Combined mode |
+|:---:|:---:|:---:|
+| [<img src="docs/images/wokwi.webp" width="265" alt="Wokwi simulation with four color-coded buttons, a Pico and the OLED set to Combined, Easy, Both">](https://wokwi.com/projects/483855438262016001) | <img src="docs/images/breadboard.webp" width="288" alt="My USB-powered Pico H, four switches and OLED running Recall64 on a breadboard"> | <img src="docs/images/round.gif" width="418" alt="Simulated OLED playback of the moves, mate and recall question"> |
 
 ## Try it on move five
 
