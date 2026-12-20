@@ -1,0 +1,11 @@
+Arduino CLI 1.6.1 | rp2040:rp2040:rpipico 6.5.0 | U8g2 2.36.19
+
+Move format: raw
+Sketch uses 302264 bytes (14%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 13176 bytes (5%) of dynamic memory, leaving 248968 bytes for local variables. Maximum is 262144 bytes.
+UF2 SHA-256: 1688f6db0ea8ff0ebe5719d67cddf4fc9fade4e5d7ce46c19c012965afae8eb5
+
+Move format: dict
+Sketch uses 252688 bytes (12%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 13176 bytes (5%) of dynamic memory, leaving 248968 bytes for local variables. Maximum is 262144 bytes.
+UF2 SHA-256: 1eae726406865d46842913e24b798141b5754323af68e71fea54f56cae335d5c

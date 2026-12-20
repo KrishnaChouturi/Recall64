@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall64 • Blindfold training</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#173c36;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1010px,91%);margin:4vh auto}header,.bar,aside,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.bar,.mini,legend,aside,.line{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
+header{border-bottom:1px solid #b5c3b8;padding-bottom:14px}header strong{font-size:17px;letter-spacing:2px}header span{color:#42665e}
+h1{font:normal clamp(38px,5vw,62px)/1.1 Georgia,serif;letter-spacing:-1.7px;margin:30px 0 9px}p{margin:0 0 15px}
+section{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;margin:32px 0}
+article{background:#15473f;padding:6%;border-radius:25px;box-shadow:0 6px 0 #092e28;color:white}
+.bar{color:#c2e7d4;margin-bottom:21px;font-weight:500}.screen{display:flex;align-items:center;justify-content:space-between;flex-direction:column;background:#07151b;aspect-ratio:2;box-shadow:0 0 0 6px #0d312e;border-radius:5px;overflow:hidden;white-space:pre;color:white;font:clamp(13px,1.55vw,18px) monospace}
+#head{background:#e5fbef;color:#0b241e;width:100%;padding:4px;text-align:center}
+#move{font:bold clamp(26px,3.3vw,41px)/1.15 system-ui}#foot{padding-bottom:7px}#note{color:#c3e8e0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+button{background:#184b40;color:#fff;border:1px solid transparent;padding:13px 12px;border-radius:9px;cursor:pointer;font:600 14px system-ui;transition:filter .12s}
+button:hover{filter:brightness(1.09)}button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible{outline:3px solid #c98135;outline-offset:2px}
+.controls button{background:#fff;color:#15372f;box-shadow:0 3px 0 #0d2a26;display:flex;align-items:center;justify-content:space-between;letter-spacing:.6px;font-size:13px}
+.controls button:first-child{background:#adf0ba}.controls button:nth-child(2){background:#c7defe}.controls button:nth-child(3){background:#ffdf95}
+kbd{color:#183e37;border:1px solid #163b3550;padding:2px 7px;border-radius:5px;font:600 13px monospace}
+aside{margin:26px 0 10px;border-bottom:1px solid #becdc3;padding-bottom:14px}
+small,footer{color:#44635a;display:block;font-size:14px}footer{padding-top:16px;border-top:1px solid #bcc9bf;font-size:12px}
+a{color:#205d50;text-underline-offset:3px}
+.box{border:1px solid #c2cdc2;background:#fffef9;padding:6%;border-radius:20px;margin-bottom:20px}
+.line{border-bottom:1px solid #d8e1d6;padding-bottom:13px}.line span{letter-spacing:.4px}
+fieldset{padding:0;margin:18px 0;border:0;min-width:0}legend{padding:0;margin:0 0 7px;color:#416158}
+.segment{display:flex;gap:4px;padding:4px;background:#eaeee7;border-radius:10px}
+.segment button{color:#3a584e;flex:1;padding:10px 2px;background:transparent;font-weight:500;font-size:14px}
+.segment button[aria-pressed=true]{background:white;border-color:#c6d3c8;box-shadow:0 2px 3px #16382b13;color:#114a38;font-weight:650}
+#launch{width:100%;font-size:16px;padding:15px}#description{min-height:42px;margin:6px 0 14px}
+summary{font-weight:600;cursor:pointer;padding:6px 0}details{margin:10px 0}details p,ol{font-size:14px;margin:6px 0 12px}textarea{width:100%;height:135px}
+@media(max-width:750px){section{grid-template-columns:1fr;gap:24px}main{max-width:500px}header span{font-size:10px}article{padding:6%}.screen{font-size:clamp(12px,3.7vw,17px)}.segment button{font-size:13px}.controls button{padding:12px 9px}#options{order:-1}body.active #options{order:1}.bar,aside{font-size:11px}.box{padding:5%;margin-bottom:5px}fieldset{margin:11px 0}h1{margin-top:20px}}
+</style></head>
+<body><main><header><strong>♞ RECALL64</strong><span>Blindfold chess &nbsp; / &nbsp; 0.4</span></header>
+<h1>Keep the position in mind.</h1>
+<p>Follow the moves from the starting position. Then test your memory, find a tactic, or do both.</p>
+<section><div id="device"><article><div class="bar"><span>Pico preview</span><span id="total"></span></div>
+<div class="screen" aria-live="polite"><span id="head"></span><span id="move"></span><span id="note"></span><span id="foot"></span></div>
+<div class="controls"><button onclick="act('n')">NEXT<kbd>N</kbd></button><button onclick="act('b')">BACK<kbd>B</kbd></button><button onclick="act('r')">REVEAL<kbd>R</kbd></button><button onclick="act('m')">MODE<kbd>M</kbd></button></div></article>
+<aside><span id="score"></span><span id="auto"></span></aside><small id="tip"></small><small id="history" style="margin-top:10px;font-size:12px"></small>
+</div><div id="options"><div class="box"><div class="line">Training settings <span id="pool"></span></div><fieldset><legend>Mode</legend><div class="segment"><button id="mode0" onclick="configure('mode',0)">Recall</button><button id="mode1" onclick="configure('mode',1)">Tactics</button><button id="mode2" onclick="configure('mode',2)">Combined</button></div></fieldset><fieldset><legend>Memory load</legend><div class="segment"><button id="level0" onclick="configure('level',0)">Easy</button><button id="level1" onclick="configure('level',1)">Medium</button><button id="level2" onclick="configure('level',2)">Hard</button><button id="level3" onclick="configure('level',3)">Auto</button></div></fieldset><fieldset><legend>Side to move at the stop</legend><div class="segment"><button id="side0" onclick="configure('side',0)">Both</button><button id="side1" onclick="configure('side',1)">White</button><button id="side2" onclick="configure('side',2)">Black</button></div></fieldset><small id="description"></small><button id="launch" onclick="launch()">Start random game →</button></div>
+<details><summary>Controls and scoring</summary>
+<p>At the device menu, M changes mode, B selects the level, R changes the side and N starts. Using the settings above returns to the menu if a setting changes. Each game begins with White’s first move. Your chosen color is the side facing the tactic.</p>
+<p>Use NEXT and BACK to select a memory answer, then REVEAL to submit. Going back during playback makes it an unscored review. On the tactic screen, choose your move mentally. REVEAL gives a hint. NEXT walks through one engine line to mate or a material gain. In Combined, the memory question refers to the position just before the tactic. Tactics are self-checked. From Done, NEXT keeps your filters and REVEAL shows stats.</p>
+<p>Auto starts on Easy. Two consecutive correct recall answers raise the level. Two misses lower it. Tactics alone do not change Auto. Reopening resets the score and Auto level. When storage is available, the trainer remembers the settings from your last draw and which games you started, including skips. Each mode, effective level and side filter draws without repeats until its pool runs out.</p></details><details><summary>Run on Wokwi</summary>
+<p>The preview runs offline. Test simultaneous presses in Wokwi, as this preview handles clicks individually. To run the actual Pico firmware, keep the wiring and U8g2 library in your original project.</p>
+<ol><li>Open your <a href="https://wokwi.com/projects/483855438262016001" target="_blank" rel="noopener">Chess Trainer ↗</a> and save a copy to preserve the original.</li>
+<li>Stop the simulation. Click below to copy the updated firmware.</li></ol>
+<button onclick="copyCode(this)">Copy sketch.ino</button>
+<ol start="3"><li>In the Wokwi <b>sketch.ino</b> tab, press <b>Ctrl+A</b> then <b>Ctrl+V</b>. Press the green play button.</li>
+<li>At the menu choose a mode with <b>M</b>, level with <b>B</b>, side with <b>R</b> or start with <b>N</b>.</li></ol>
+<small>If you open a fresh simulation, use the wiring file in the project ZIP and add U8g2 in Library Manager. A new PGN build regenerates this page in the wokwi folder.</small>
+<details id="manual"><summary>View or copy firmware manually</summary><textarea readonly id="code">@@SOURCE@@</textarea></details>
+</details></div></section><footer>Game data adapted from <a href="https://database.lichess.org/#broadcast" target="_blank" rel="noopener">Lichess Broadcasts</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Excerpts and questions share that license. See data/sources.csv in the project for individual games.</footer></main>
+<script>
+const games=@@GAMES@@;
+const el=id=>document.getElementById(id), levels=['Easy','Medium','Hard','Auto'], modes=['Recall','Tactics','Combined'];
+let mode=0,level=3,side=0,skill=0,streak=0,page='menu',i=0,g=games[0],q=g.questions[0],option=0,correct=0,total=0,review=0,hints=0;
+const sides=['Both','White','Black'],played=games.map(()=>0),rotation=games.map(()=>Math.floor(Math.random()*3));
+let seen=false,answered=false,hint=false,ok=false,last=-1,id=0;
+const storageKey='recall64.v04.@@PACK@@';
+let historyOK=true;
+function restore(){
+ try{
+  const state=JSON.parse(localStorage.getItem(storageKey));
+  if(!state)return;
+  const valid=(x,n)=>Number.isInteger(x)&&x>=0&&x<n;
+  if(!valid(state.last,games.length)||!valid(state.mode,3)||!valid(state.side,3)||!valid(state.level,4)
+    ||!Array.isArray(state.entries)||state.entries.length!==games.length||!state.entries.every(v=>valid(v,192)))return;
+  ({last,mode,level,side}=state);
+  state.entries.forEach((v,j)=>{played[j]=v&63;rotation[j]=v>>6});
+ }catch(e){historyOK=false}
+}
+function remember(){
+ try{
+  const entries=played.map((v,j)=>v|(rotation[j]<<6));
+  localStorage.setItem(storageKey,JSON.stringify({last,mode,level,side,entries}));
+  historyOK=true;
+ }catch(e){historyOK=false}
+}
+restore();
+function configure(key,v){
+ if(({mode,level,side})[key]===v)return;
+ if(key==='mode')mode=v;
+ if(key==='level')level=v;
+ if(key==='side')side=v;
+ page='menu';draw()
+}
+function eligible(){
+ const tier=level===3?skill:level;
+ return games.map((x,j)=>j).filter(j=>games[j].level===tier&&(!mode||games[j].theme)&&(!side||games[j].pause%2===side-1))
+}
+function launch(){start();draw();el('device').scrollIntoView({block:'nearest'})}
+function start(){
+ const options=eligible(),bit=1<<(2*mode+Number(side!==0));
+ if(!options.length){page='empty';return}
+ let fresh=options.filter(j=>!(played[j]&bit));
+ if(!fresh.length){for(const j of options)played[j]&=~bit;fresh=options}
+ const varied=fresh.filter(j=>last<0||games[j].family!==games[last].family);
+ const other=fresh.filter(j=>j!==last);
+ const bag=varied.length?varied:other.length?other:fresh;
+ id=last=bag[Math.floor(Math.random()*bag.length)];played[id]|=bit;
+ g=games[id];q=g.questions[rotation[id]];
+ if(mode!==1)rotation[id]=(rotation[id]+1)%3;
+ remember();option=i=0;seen=answered=hint=false;page='moves'
+}
+function act(k){
+ if(page==='menu'){
+  if(k==='m')mode=(mode+1)%3;
+  if(k==='b')level=(level+1)%4;
+  if(k==='r')side=(side+1)%3;
+  if(k==='n')start()
+ }else if(k==='m'||page==='stats'||page==='empty')page='menu';
+ else if(page==='moves'){
+  if(k==='b'&&i>0){i--;if(!answered)seen=true}
+  if(k==='n'){if(i+1===g.pause&&!answered)page=mode===0?'quiz':'think';else if(++i>=g.moves.length)page='done'}
+ }else if(page==='quiz'){
+  if(k==='n'||k==='b')option=(option+(k==='n'?1:3))%4;
+  if(k==='r'){
+   ok=q.correct===option;answered=true;page='result';
+   if(seen)review++;else{
+    total++;if(ok)correct++;
+    if(level===3){
+     streak=ok?Math.max(0,streak)+1:Math.min(0,streak)-1;
+     if(Math.abs(streak)===2){skill=Math.min(2,Math.max(0,skill+Math.sign(streak)));streak=0}
+    }
+   }
+  }
+ }else if(page==='result'&&k==='n')page='done';
+ else if(page==='think'){
+  if(k==='r'){hint=!hint;if(hint)hints++}
+  if(k==='b'){hint=false;seen=true;i=g.pause-1;page='moves'}
+  if(k==='n'){i=g.pause;page='solution'}
+ }else if(page==='solution'){
+  if(k==='b'){if(i>g.pause)i--;else{page='think';i=g.pause-1;hint=false}}
+  if(k==='n'){if(i+1<g.moves.length)i++;else page=mode===2?'quiz':'done'}
+ }else if(page==='done'){if(k==='r')page='stats';if(k==='n')start();if(k==='b')page='menu'}
+ draw()
+}
+function draw(){
+ const auto='Auto / '+levels[skill];
+ const screens={
+  menu:['N start / '+sides[side],modes[mode],level===3?auto:levels[level],'M mode B lvl R side','The opening stays hidden until you finish. Press N to start with the selected settings.'],
+  moves:[levels[g.level]+' '+(1+Math.floor(i/2))+' / '+(i%2?'BLACK':'WHITE'),g.moves[i],seen?'Review':i<g.pause?(i+1)+' / '+g.pause:'Solution','B back  N next  M end','Each press shows one player’s move. Using BACK makes this a practice round.'],
+  quiz:[q.prompt,q.choices[option],(mode===2?'Before tactic ':'Option ')+(option+1)+'/4','B/N choose  R submit',(mode===2?'Recall the position before the tactic. ':'')+'Choose with BACK or NEXT. Submit with REVEAL.'],
+  result:[ok?'CORRECT':'ANSWER',q.choices[q.correct],seen?'Review / unscored':correct+'/'+total+' correct','N finish','NEXT finishes the round.'],
+  think:[g.pause%2?'BLACK TO MOVE':'WHITE TO MOVE',hint?g.theme:(g.gain?'Win material':'Find mate'),'Calculate mentally','R hint   N show move','Choose your move mentally. NEXT reveals the solution one move at a time.'],
+  solution:['Line '+(i-g.pause+1)+'/'+(g.moves.length-g.pause)+' / '+(i%2?'BLACK':'WHITE'),g.moves[i],
+    i+1<g.moves.length?'Solution':(g.gain?'Material gain +'+g.gain:'Checkmate'),
+    i+1<g.moves.length?'B back  N next':(mode===2?'B back  N recall':'B back  N finish'),
+    i+1<g.moves.length?'Engine continuation. NEXT shows the next move.':(g.gain?'Net material gained in this line, in pawn units. ':'Checkmate. ')+(mode===2?'Now recall the position before the tactic.':'Press NEXT to finish.')],
+  done:[g.title,'Done',level===3?auto:levels[level],'B menu R stats N new',g.family+' · '+g.eco+' · Press NEXT for another game with these settings.'],
+  stats:['RECALL / SESSION',correct+'/'+total,'Review '+review+'  Hints '+hints,'Any key for menu','Only unassisted recall attempts are scored.'],
+  empty:['NO MATCHING LINE','Try Auto','','Or use Recall mode','This database has no matching exercise.']
+ };
+ const fields=screens[page];
+ ['head','move','note','foot','tip'].forEach((n,j)=>el(n).textContent=fields[j]);
+ el('move').style.fontSize=fields[1].length>10?'clamp(16px,3vw,23px)':'';
+ el('total').textContent=games.length+' LINES';el('score').textContent='Recall  '+correct+' / '+total;el('auto').textContent=(level===3?auto:levels[level])+' / '+sides[side];
+ document.body.classList.toggle('active',page!=='menu');
+ for(const [key,v,n] of [['mode',mode,3],['level',level,4],['side',side,3]])
+  for(let k=0;k<n;k++)el(key+k).setAttribute('aria-pressed',String(v===k));
+ const pool=eligible(), bit=1<<(2*mode+Number(side!==0));
+ const left=pool.filter(j=>!(played[j]&bit)).length;
+ el('history').textContent=(historyOK?(last===-1?'History available':'Draw history saved'):'Session only · Storage unavailable')+' · '+left+' of '+pool.length+' unseen in this pool';
+ el('pool').textContent=pool.length+' games';
+ el('description').textContent=['5–8','9–14','15–21'][level===3?skill:level]+' moves. '+['Answer one memory question.','Find mate or win material.','Solve the tactic first, then answer from memory.'][mode];
+ el('launch').textContent=['menu','done','stats','empty'].includes(page)?'Start random game →':'Skip to another game →'
+}
+document.addEventListener('keydown',e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!=='TEXTAREA'&&['n','b','r','m'].includes(e.key))act(e.key)});
+async function copyCode(b){
+ const field=el('code');try{await navigator.clipboard.writeText(field.value)}catch(e){el('manual').open=true;field.focus();field.select();if(!document.execCommand('copy')){b.textContent='Selected • press Ctrl+C';return}}
+ b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy sketch.ino',2000)
+}
+draw();
+</script></body></html>

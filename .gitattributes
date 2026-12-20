@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.csv -text
+*.png binary
+*.webp binary
+*.gif binary
+*.zip binary
+*.pdf binary
+firmware/Recall64/games.h linguist-generated
+wokwi/sketch.ino linguist-generated
+wokwi/Recall64.html linguist-generated
+results/audit.json linguist-generated

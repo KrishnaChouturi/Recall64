@@ -1,0 +1,18 @@
+Firmware move storage: dictionary
+1000 games, 3000 questions
+Null-terminated SAN: 112709 bytes, 0.0272 us/ply (host Python)
+SAN dictionary: 63157 bytes, 0.4801 us/ply (host Python)
+16-bit moves: 55836 bytes, 16.0308 us/ply (host Python)
+Review results/audit.json, then paste wokwi/sketch.ino or upload firmware/Recall64.
+Easy 150 White, 150 Black 10 16
+Medium 200 White, 200 Black 17 28
+Hard 150 White, 150 Black 29 42
+1000 distinct games, 1000 positions, 79 opening families, 3000 correct answers
+Mate lines 83 material 917
+Four generated files reproduced byte for byte.
+Random first games, fixed filters, reshuffles, next game and Auto passed.
+All firmware question flows, 27 filter combinations and two complete draws per filter passed.
+Simultaneous presses, held keys, brief release and clean release passed.
+Sample round matches the saved screen trace.
+76 x 76 mm closed outline, 60 plated holes and 4 mounting holes verified.
+Rev A manifest and Wokwi GPIO assignments agree for the OLED and four switches.

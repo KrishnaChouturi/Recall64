@@ -1,0 +1,1739 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid "38c81ff0-0550-4a4f-9201-32e2342a8bd5") (paper "A4")
+(title_block (title "Recall64  |  Chess memory trainer") (date "2026-12-19") (rev "A") (company "Raspberry Pi Pico  /  RP2040") (comment 1 "Prototype schematic   /   Firmware 0.4") (comment 2 "USB power   /   3.3 V logic"))
+(lib_symbols
+(symbol "MCU_Module:RaspberryPi_Pico"
+		(pin_names
+			(offset 0.762)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "A"
+			(at -19.05 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RaspberryPi_Pico"
+			(at 7.62 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Module:RaspberryPi_Pico_Common_Unspecified"
+			(at 0 -46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
+			(at 0 -49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Versatile and inexpensive microcontroller module powered by RP2040 dual-core Arm Cortex-M0+ processor up to 133 MHz, 264kB SRAM, 2MB QSPI flash; also supports Raspberry Pi Pico 2"
+			(at 0 -52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "RP2350A M33 RISC-V Hazard3 usb"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "RaspberryPi?Pico?Common* RaspberryPi?Pico?SMD*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "RaspberryPi_Pico_0_1"
+			(rectangle
+				(start -19.05 34.29)
+				(end 19.05 -31.75)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 34.29) (xy -3.81 33.655) (xy -3.81 31.75) (xy -3.175 31.75)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.429 32.766) (xy -3.429 33.02) (xy -3.175 33.02) (xy -3.175 30.48) (xy -2.921 30.48) (xy -2.921 30.734)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 31.75) (xy -1.905 33.02) (xy -1.905 30.48) (xy -3.175 31.75)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 34.29) (xy -1.27 33.655) (xy -1.27 31.75) (xy -1.905 31.75)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -31.75) (xy 1.27 -31.115) (xy 1.27 -24.13) (xy 18.415 -24.13) (xy 19.05 -22.86)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "RaspberryPi_Pico_1_1"
+			(pin bidirectional line
+				(at -22.86 15.24 0)
+				(length 3.81)
+				(name "GPIO0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SDA" bidirectional line)
+				(alternate "PWM0_A" output line)
+				(alternate "SPI0_RX" input line)
+				(alternate "UART0_TX" output line)
+				(alternate "USB_OVCUR_DET" input line)
+			)
+			(pin bidirectional line
+				(at -22.86 12.7 0)
+				(length 3.81)
+				(name "GPIO1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SCL" bidirectional clock)
+				(alternate "PWM0_B" bidirectional line)
+				(alternate "UART0_RX" input line)
+				(alternate "USB_VBUS_DET" passive line)
+				(alternate "~{SPI0_CSn}" bidirectional line)
+			)
+			(pin power_out line
+				(at 0 -35.56 90)
+				(length 3.81)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "GND_IN" power_in line)
+			)
+			(pin bidirectional line
+				(at -22.86 10.16 0)
+				(length 3.81)
+				(name "GPIO2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SDA" bidirectional line)
+				(alternate "PWM1_A" output line)
+				(alternate "SPI0_SCK" bidirectional clock)
+				(alternate "UART0_CTS" input line)
+				(alternate "USB_VBUS_EN" output line)
+			)
+			(pin bidirectional line
+				(at -22.86 7.62 0)
+				(length 3.81)
+				(name "GPIO3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SCL" bidirectional clock)
+				(alternate "PWM1_B" bidirectional line)
+				(alternate "SPI0_TX" output line)
+				(alternate "UART0_RTS" output line)
+				(alternate "USB_OVCUR_DET" input line)
+			)
+			(pin bidirectional line
+				(at -22.86 5.08 0)
+				(length 3.81)
+				(name "GPIO4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SDA" bidirectional line)
+				(alternate "PWM2_A" output line)
+				(alternate "SPI0_RX" input line)
+				(alternate "UART1_TX" output line)
+				(alternate "USB_VBUS_DET" input line)
+			)
+			(pin bidirectional line
+				(at -22.86 2.54 0)
+				(length 3.81)
+				(name "GPIO5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SCL" bidirectional clock)
+				(alternate "PWM2_B" bidirectional line)
+				(alternate "UART1_RX" input line)
+				(alternate "USB_VBUS_EN" output line)
+				(alternate "~{SPI0_CSn}" bidirectional line)
+			)
+			(pin passive line
+				(at 0 -35.56 90)
+				(length 3.81)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 0 0)
+				(length 3.81)
+				(name "GPIO6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SDA" bidirectional line)
+				(alternate "PWM3_A" output line)
+				(alternate "SPI0_SCK" bidirectional clock)
+				(alternate "UART1_CTS" input line)
+				(alternate "USB_OVCUR_DET" input line)
+			)
+			(pin bidirectional line
+				(at -22.86 -2.54 0)
+				(length 3.81)
+				(name "GPIO7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SCL" bidirectional clock)
+				(alternate "PWM3_B" bidirectional line)
+				(alternate "SPI0_TX" output line)
+				(alternate "UART1_RTS" output line)
+				(alternate "USB_VBUS_DET" input line)
+			)
+			(pin bidirectional line
+				(at -22.86 -5.08 0)
+				(length 3.81)
+				(name "GPIO8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SDA" bidirectional line)
+				(alternate "PWM4_A" output line)
+				(alternate "SPI1_RX" input line)
+				(alternate "UART1_TX" output line)
+				(alternate "USB_VBUS_EN" output line)
+			)
+			(pin bidirectional line
+				(at -22.86 -7.62 0)
+				(length 3.81)
+				(name "GPIO9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SCL" bidirectional clock)
+				(alternate "PWM4_B" bidirectional line)
+				(alternate "UART1_RX" input line)
+				(alternate "USB_OVCUR_DET" input line)
+				(alternate "~{SPI1_CSn}" bidirectional line)
+			)
+			(pin passive line
+				(at 0 -35.56 90)
+				(length 3.81)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -10.16 0)
+				(length 3.81)
+				(name "GPIO10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SDA" bidirectional line)
+				(alternate "PWM5_A" output line)
+				(alternate "SPI1_SCK" bidirectional clock)
+				(alternate "UART1_CTS" input line)
+				(alternate "USB_VBUS_DET" input line)
+			)
+			(pin bidirectional line
+				(at -22.86 -12.7 0)
+				(length 3.81)
+				(name "GPIO11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SCL" bidirectional clock)
+				(alternate "PWM5_B" bidirectional line)
+				(alternate "SPI1_TX" output line)
+				(alternate "UART1_RTS" output line)
+				(alternate "USB_VBUS_EN" output line)
+			)
+			(pin bidirectional line
+				(at -22.86 -15.24 0)
+				(length 3.81)
+				(name "GPIO12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SDA" bidirectional line)
+				(alternate "PWM6_A" output line)
+				(alternate "SPI1_RX" input line)
+				(alternate "UART0_TX" output line)
+				(alternate "USB_OVCUR_DET" input line)
+			)
+			(pin bidirectional line
+				(at -22.86 -17.78 0)
+				(length 3.81)
+				(name "GPIO13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SCL" bidirectional clock)
+				(alternate "PWM6_B" bidirectional line)
+				(alternate "UART0_RX" input line)
+				(alternate "USB_VBUS_DET" input line)
+				(alternate "~{SPI1_CSn}" bidirectional line)
+			)
+			(pin passive line
+				(at 0 -35.56 90)
+				(length 3.81)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -20.32 0)
+				(length 3.81)
+				(name "GPIO14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SDA" bidirectional line)
+				(alternate "PWM7_A" output line)
+				(alternate "SPI1_SCK" bidirectional clock)
+				(alternate "UART0_CTS" input line)
+				(alternate "USB_VBUS_EN" output line)
+			)
+			(pin bidirectional line
+				(at -22.86 -22.86 0)
+				(length 3.81)
+				(name "GPIO15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SCL" bidirectional clock)
+				(alternate "PWM7_B" bidirectional line)
+				(alternate "SPI1_TX" output line)
+				(alternate "UART0_RTS" output line)
+				(alternate "USB_OVCUR_DET" input line)
+			)
+			(pin bidirectional line
+				(at 22.86 12.7 180)
+				(length 3.81)
+				(name "GPIO16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "21"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SDA" bidirectional line)
+				(alternate "PWM0_A" output line)
+				(alternate "SPI0_RX" input line)
+				(alternate "UART0_TX" output line)
+				(alternate "USB_VBUS_DET" input line)
+			)
+			(pin bidirectional line
+				(at 22.86 10.16 180)
+				(length 3.81)
+				(name "GPIO17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "22"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C0_SCL" bidirectional clock)
+				(alternate "PWM0_B" bidirectional line)
+				(alternate "UART0_RX" input line)
+				(alternate "USB_VBUS_EN" output line)
+				(alternate "~{SPI0_CSn}" bidirectional line)
+			)
+			(pin passive line
+				(at 0 -35.56 90)
+				(length 3.81)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "23"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 7.62 180)
+				(length 3.81)
+				(name "GPIO18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "24"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SDA" bidirectional line)
+				(alternate "PWM1_A" output line)
+				(alternate "SPI0_SCK" bidirectional clock)
+				(alternate "UART0_CTS" input line)
+				(alternate "USB_OVCUR_DET" input line)
+			)
+			(pin bidirectional line
+				(at 22.86 5.08 180)
+				(length 3.81)
+				(name "GPIO19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "25"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "I2C1_SCL" bidirectional clock)
+				(alternate "PWM1_B" bidirectional line)
+				(alternate "SPI0_TX" output line)
+				(alternate "UART0_RTS" output line)
+				(alternate "USB_VBUS_DET" input line)
+			)
+			(pin bidirectional line
+				(at 22.86 2.54 180)
+				(length 3.81)
+				(name "GPIO20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "26"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "CLOCK_GPIN0" input clock)
+				(alternate "I2C0_SDA" bidirectional line)
+				(alternate "PWM2_A" output line)
+				(alternate "SPI0_RX" input line)
+				(alternate "UART1_TX" output line)
+				(alternate "USB_VBUS_EN" output line)
+			)
+			(pin bidirectional line
+				(at 22.86 0 180)
+				(length 3.81)
+				(name "GPIO21"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "27"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "CLOCK_GPOUT0" output clock)
+				(alternate "I2C0_SCL" bidirectional clock)
+				(alternate "PWM2_B" bidirectional line)
+				(alternate "UART1_RX" input line)
+				(alternate "USB_OVCUR_DET" input line)
+				(alternate "~{SPI0_CSn}" bidirectional line)
+			)
+			(pin passive line
+				(at 0 -35.56 90)
+				(length 3.81)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "28"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -2.54 180)
+				(length 3.81)
+				(name "GPIO22"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "29"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "CLOCK_GPIN1" input clock)
+				(alternate "I2C1_SDA" bidirectional line)
+				(alternate "PWM3_A" output line)
+				(alternate "SPI0_SCK" bidirectional clock)
+				(alternate "UART1_CTS" input line)
+				(alternate "USB_VBUS_DET" input line)
+			)
+			(pin passive line
+				(at -22.86 22.86 0)
+				(length 3.81)
+				(name "RUN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "30"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "~{RESET}" passive line)
+			)
+			(pin bidirectional line
+				(at 22.86 -12.7 180)
+				(length 3.81)
+				(name "GPIO26_ADC0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "31"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "ADC0" input line)
+				(alternate "GPIO26" bidirectional line)
+				(alternate "I2C1_SDA" bidirectional line)
+				(alternate "PWM5_A" output line)
+				(alternate "SPI1_SCK" bidirectional clock)
+				(alternate "UART1_CTS" input line)
+				(alternate "USB_VBUS_EN" output line)
+			)
+			(pin bidirectional line
+				(at 22.86 -15.24 180)
+				(length 3.81)
+				(name "GPIO27_ADC1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "32"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "ADC1" input line)
+				(alternate "GPIO27" bidirectional line)
+				(alternate "I2C1_SCL" bidirectional clock)
+				(alternate "PWM5_B" bidirectional line)
+				(alternate "SPI1_TX" output line)
+				(alternate "UART1_RTS" output line)
+				(alternate "USB_OVCUR_DET" input line)
+			)
+			(pin power_out line
+				(at 22.86 -22.86 180)
+				(length 3.81)
+				(name "AGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "33"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "GND" passive line)
+			)
+			(pin bidirectional line
+				(at 22.86 -17.78 180)
+				(length 3.81)
+				(name "GPIO28_ADC2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "34"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "ADC2" input line)
+				(alternate "GPIO28" bidirectional line)
+				(alternate "I2C0_SDA" bidirectional line)
+				(alternate "PWM6_A" output line)
+				(alternate "SPI1_RX" input line)
+				(alternate "UART0_TX" output line)
+				(alternate "USB_VBUS_DET" input line)
+			)
+			(pin power_in line
+				(at 22.86 -7.62 180)
+				(length 3.81)
+				(name "ADC_VREF"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "35"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 5.08 38.1 270)
+				(length 3.81)
+				(name "3V3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "36"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -22.86 20.32 0)
+				(length 3.81)
+				(name "3V3_EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "37"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "~{3V3_DISABLE}" passive line)
+			)
+			(pin passive line
+				(at 0 -35.56 90)
+				(length 3.81)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "38"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 38.1 270)
+				(length 3.81)
+				(name "VSYS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "39"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "VSYS_OUT" power_out line)
+			)
+			(pin power_out line
+				(at 0 38.1 270)
+				(length 3.81)
+				(name "VBUS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "40"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "VBUS_IN" power_in line)
+			)
+		)
+		(embedded_fonts no)
+ )
+(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+ )
+(symbol "Connector_Generic:Conn_01x04"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x04"
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x04_1_1"
+			(rectangle
+				(start -1.27 3.81)
+				(end 1.27 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+ )
+(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+ )
+)
+(symbol (lib_id "MCU_Module:RaspberryPi_Pico") (at 148.590 97.790 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d7d17372-ff5e-467a-8c7c-7c002c685f0c")
+(property "Reference" "A1" (at 129.540 55.880 0) (effects (font (size 1.27 1.27) )))
+(property "Value" "Raspberry Pi Pico" (at 129.540 59.055 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "Module:RaspberryPi_Pico_Common_THT" (at 148.590 97.790 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 148.590 97.790 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "61a6ad7c-ee96-462c-a141-bb9ef3a3d97d"))
+(pin "2" (uuid "36599514-5321-4d66-835c-5dd455f4f276"))
+(pin "3" (uuid "03a5e52e-a65f-4d06-9895-b33e4cfb6b2a"))
+(pin "4" (uuid "682fa987-3522-4a7d-a692-7a2933100f09"))
+(pin "5" (uuid "2487071d-f242-469c-98db-b9d67b71258d"))
+(pin "6" (uuid "c59e66f9-e419-44a5-a123-8f06d31244d6"))
+(pin "7" (uuid "224bb3e4-f057-4c58-97c3-1a641eb34486"))
+(pin "8" (uuid "edab5847-1429-4fc2-a544-59c675c2f367"))
+(pin "9" (uuid "990b54e7-181a-47ef-84bf-90720111afe6"))
+(pin "10" (uuid "7a9011f5-9904-489c-ac37-9174c8715695"))
+(pin "11" (uuid "5fdf5e98-ca19-4ed7-a4ee-e197556d70c8"))
+(pin "12" (uuid "b0d9e88c-1ef0-41ad-bc0d-ad3914566028"))
+(pin "13" (uuid "b14f00af-21cf-4133-b5ef-89c4ab82f84a"))
+(pin "14" (uuid "65a87c04-b070-4b17-a519-7f6366f301ef"))
+(pin "15" (uuid "978883e1-6504-4886-b577-906440f84d08"))
+(pin "16" (uuid "d9c43181-0636-4ea1-acc4-f6011b3393ed"))
+(pin "17" (uuid "84bfe1ad-043d-4f85-bd30-b7ff3a4498b9"))
+(pin "18" (uuid "55819bcf-7271-466c-9381-2307fa23b7ac"))
+(pin "19" (uuid "07b5e8d8-e760-4eda-abf8-2bc9b68f9b42"))
+(pin "20" (uuid "f6121e99-9ce1-4d95-b27a-5b4454a43627"))
+(pin "21" (uuid "e3073367-0ac6-4eee-9f93-e602bd58db31"))
+(pin "22" (uuid "c9a485a1-4010-4818-aeb6-4267a3bd8549"))
+(pin "23" (uuid "a741a528-f0d9-4846-8a99-c2926bd15bf0"))
+(pin "24" (uuid "7aadc8ca-684f-42a2-8a4c-6b215acf09d5"))
+(pin "25" (uuid "f725ae2f-4bfc-44a1-aee0-bc5550a08f5f"))
+(pin "26" (uuid "54cf4b29-8483-4816-9981-1476522f85bf"))
+(pin "27" (uuid "20a18350-3660-4aaf-84e8-188af40d08f0"))
+(pin "28" (uuid "f278bb8a-99bd-4bf2-81e3-897daf9abcc6"))
+(pin "29" (uuid "d9f96e85-e32a-40aa-95ad-ea60305f3593"))
+(pin "30" (uuid "957e27d4-d2c3-4feb-a202-2f02c4fa7f32"))
+(pin "31" (uuid "16f3d3a9-67bd-4342-8645-9f4d8b49d79c"))
+(pin "32" (uuid "ed1e5e8c-d377-46ac-b2e2-1f1e2c51aae9"))
+(pin "33" (uuid "289bda36-7413-4370-a2e8-9aabf5c3891b"))
+(pin "34" (uuid "8fdf730d-fd1c-46f9-864b-161394763d74"))
+(pin "35" (uuid "32374711-1b05-476b-af00-c5d5179238cb"))
+(pin "36" (uuid "2a85a0fa-8ab4-47b4-9474-143bacc030a8"))
+(pin "37" (uuid "be01e612-5b6c-4bf8-83a8-168505468711"))
+(pin "38" (uuid "f3d26736-511c-4fc7-a0ec-ff7fa8b15151"))
+(pin "39" (uuid "dec50a0d-3c62-4f9c-bd93-47dfa69af8d1"))
+(pin "40" (uuid "3ac23d06-6868-4fd8-8c73-4d8e630dac7b"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "A1") (unit 1)))) )
+(no_connect (at 125.730 74.930) (uuid "f89b2243-c584-4b0a-bfd1-2358766111cd"))
+(no_connect (at 125.730 77.470) (uuid "53ba1d14-d040-4f71-9beb-3009a6542326"))
+(no_connect (at 125.730 97.790) (uuid "aa68359d-4625-4549-91bf-4529f4d69c00"))
+(no_connect (at 125.730 100.330) (uuid "010cd070-2cba-42fe-b514-23d53bf46588"))
+(no_connect (at 125.730 102.870) (uuid "45f9f809-ad8c-4bb7-903b-4f0a49150b19"))
+(no_connect (at 125.730 105.410) (uuid "41de3900-231c-41e4-a299-ba6ca6f456d4"))
+(no_connect (at 125.730 107.950) (uuid "d91f9050-5f03-4bd2-970e-72e601164078"))
+(no_connect (at 125.730 110.490) (uuid "b94e6721-5c40-478b-8261-5123660a1cd8"))
+(no_connect (at 125.730 113.030) (uuid "aa75c641-2f4c-4739-b83d-842579daabc2"))
+(no_connect (at 125.730 115.570) (uuid "ffb2cad5-ea52-4794-bb4a-68f048ea3111"))
+(no_connect (at 125.730 118.110) (uuid "afe68ab9-b1ca-40a0-b841-872d98b223d7"))
+(no_connect (at 125.730 120.650) (uuid "eb86ebe5-4d71-4bef-9fd0-0d79d3e4ed4c"))
+(no_connect (at 171.450 85.090) (uuid "a9f3258c-55d7-41d4-97a5-70c973ad4536"))
+(no_connect (at 171.450 87.630) (uuid "4022165f-648d-444b-a60f-8db7a2a769b1"))
+(no_connect (at 171.450 90.170) (uuid "a4931eaa-d890-44df-9e9d-bee7a168d223"))
+(no_connect (at 171.450 92.710) (uuid "ff20fbde-81d8-41f3-ba99-99c461c87db2"))
+(no_connect (at 171.450 95.250) (uuid "dd67c729-b183-4a89-83a6-30e85f7204a4"))
+(no_connect (at 171.450 97.790) (uuid "15e17607-2e61-486e-8136-e2761fbae2e2"))
+(no_connect (at 171.450 100.330) (uuid "db72858c-8337-46e6-9fa9-77a10b162e23"))
+(no_connect (at 171.450 105.410) (uuid "8f220a02-0350-4fcb-985c-6eecad901527"))
+(no_connect (at 171.450 110.490) (uuid "a74f4955-aae8-4db2-ab1e-d0dd132022f6"))
+(no_connect (at 171.450 113.030) (uuid "1a6acba9-949e-4524-829d-33e6ed691f2e"))
+(no_connect (at 171.450 115.570) (uuid "88b91a6e-52c6-4978-81a8-a7f42564e826"))
+(no_connect (at 171.450 120.650) (uuid "b482aabd-f116-4741-b24a-161331df05b8"))
+(no_connect (at 143.510 59.690) (uuid "d7c53d4a-7667-48c8-8273-155a21699849"))
+(no_connect (at 148.590 59.690) (uuid "00361cb8-2d02-4b0f-b454-abcbb6c5f73b"))
+(wire (pts (xy 153.670 59.690) (xy 153.670 54.610)) (stroke (width 0) (type default)) (uuid "de29d494-d57e-468b-9aef-54201b5af74e"))
+(wire (pts (xy 153.670 54.610) (xy 157.480 54.610)) (stroke (width 0) (type default)) (uuid "f278cff1-c04b-4f31-955f-d6b0644c0092"))
+(label "OLED_3V3" (at 157.480 54.610 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0d0416cc-f80f-4dc0-9179-ae730a08c46f"))
+(wire (pts (xy 148.590 133.350) (xy 148.590 137.160)) (stroke (width 0) (type default)) (uuid "6fd409ac-d01a-495c-88ff-50f1041f80dd"))
+(symbol (lib_id "power:GND") (at 148.590 137.160 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c219ee03-e467-439c-bbf2-f878a0d28063")
+(property "Reference" "#PWR01" (at 148.590 144.780 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Value" "GND" (at 148.590 142.240 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "" (at 148.590 137.160 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 148.590 137.160 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "75df9499-f7f4-4a24-9e63-92b5ff2833d1"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "#PWR01") (unit 1)))) )
+(symbol (lib_id "Switch:SW_Push") (at 59.690 62.230 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a9761cc7-814b-470c-a123-62178ca71bba")
+(property "Reference" "SW1" (at 59.690 57.150 0) (effects (font (size 1.27 1.27) )))
+(property "Value" "NEXT" (at 59.690 65.405 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 59.690 62.230 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 59.690 62.230 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "1a2c6806-ff7f-46f1-84a2-fc4f99ef2ab9"))
+(pin "2" (uuid "9c936fd1-cc99-47cc-8f4c-065a3eaf3343"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "SW1") (unit 1)))) )
+(wire (pts (xy 36.830 62.230) (xy 54.610 62.230)) (stroke (width 0) (type default)) (uuid "4ce4c177-5654-424f-b8bf-56a83ea5c666"))
+(wire (pts (xy 64.770 62.230) (xy 99.060 62.230)) (stroke (width 0) (type default)) (uuid "f268dde0-139f-4d7a-88b9-7be0a5c08c91"))
+(wire (pts (xy 99.060 62.230) (xy 99.060 82.550)) (stroke (width 0) (type default)) (uuid "d3d93b7f-6ace-4954-8868-0c0be4f99e34"))
+(wire (pts (xy 99.060 82.550) (xy 125.730 82.550)) (stroke (width 0) (type default)) (uuid "a28466dd-8e6f-44b8-aef5-e0b7b7dd4984"))
+(label "BTN_NEXT" (at 69.850 62.230 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b6792009-9e1a-4fd7-b4f0-03f4b540ae9e"))
+(symbol (lib_id "Switch:SW_Push") (at 59.690 77.470 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3530179d-ff17-400a-9240-e6094027afb6")
+(property "Reference" "SW2" (at 59.690 72.390 0) (effects (font (size 1.27 1.27) )))
+(property "Value" "BACK" (at 59.690 80.645 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 59.690 77.470 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 59.690 77.470 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "20a7f390-bcc9-4f41-aafe-42d05414e6c2"))
+(pin "2" (uuid "d685f094-6136-4473-b282-93e36f63dcc8"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "SW2") (unit 1)))) )
+(wire (pts (xy 36.830 77.470) (xy 54.610 77.470)) (stroke (width 0) (type default)) (uuid "3f9ea7b3-5414-430e-8635-0fa5bcfd67f6"))
+(wire (pts (xy 64.770 77.470) (xy 93.980 77.470)) (stroke (width 0) (type default)) (uuid "e7e388bd-bc18-4e0b-815e-a0e05ee01252"))
+(wire (pts (xy 93.980 77.470) (xy 93.980 85.090)) (stroke (width 0) (type default)) (uuid "d7e9a12f-1fcb-454d-9c97-d36c6b1a158d"))
+(wire (pts (xy 93.980 85.090) (xy 125.730 85.090)) (stroke (width 0) (type default)) (uuid "f491c0dc-d6a4-492e-b8d0-adc55d8710e7"))
+(label "BTN_BACK" (at 69.850 77.470 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b35d4b60-8ed8-4e0c-a4f0-6fdd8f9fb68a"))
+(junction (at 36.830 77.470) (diameter 0) (color 0 0 0 0) (uuid "4f234d25-3bff-4970-a48c-9b6243aa2086"))
+(symbol (lib_id "Switch:SW_Push") (at 59.690 95.250 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a1eea885-74a3-4695-8143-9a1b4eaf81e8")
+(property "Reference" "SW3" (at 59.690 90.170 0) (effects (font (size 1.27 1.27) )))
+(property "Value" "REVEAL" (at 59.690 98.425 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 59.690 95.250 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 59.690 95.250 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "10f01e43-e45b-438d-84d9-7eceeb2033bc"))
+(pin "2" (uuid "5946d866-6029-42c3-ae1d-d0cef589cc0a"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "SW3") (unit 1)))) )
+(wire (pts (xy 36.830 95.250) (xy 54.610 95.250)) (stroke (width 0) (type default)) (uuid "84a0f89c-7822-4eb5-a996-fcb8a7a0179a"))
+(wire (pts (xy 64.770 95.250) (xy 93.980 95.250)) (stroke (width 0) (type default)) (uuid "cd519eae-3d04-4170-bab4-0aed07b8d439"))
+(wire (pts (xy 93.980 95.250) (xy 93.980 87.630)) (stroke (width 0) (type default)) (uuid "0f0b8c90-c260-4b11-a065-19ad27d0df26"))
+(wire (pts (xy 93.980 87.630) (xy 125.730 87.630)) (stroke (width 0) (type default)) (uuid "ebe0a6ee-1bab-4a90-aa39-b3028c2ae760"))
+(label "BTN_REVEAL" (at 69.850 95.250 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b37081bc-b58d-4ab4-ac4b-10160cc6e878"))
+(junction (at 36.830 95.250) (diameter 0) (color 0 0 0 0) (uuid "f036b125-ac96-4a40-9ddf-b109827076a3"))
+(symbol (lib_id "Switch:SW_Push") (at 59.690 110.490 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8f564054-81c8-42a7-b1e7-54d41cc1a35f")
+(property "Reference" "SW4" (at 59.690 105.410 0) (effects (font (size 1.27 1.27) )))
+(property "Value" "MODE" (at 59.690 113.665 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm" (at 59.690 110.490 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 59.690 110.490 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "8759dea8-d1ca-4dd4-afdf-b8f98e5f3509"))
+(pin "2" (uuid "ed290c3e-17b2-4adf-8438-ad0b0a17f73e"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "SW4") (unit 1)))) )
+(wire (pts (xy 36.830 110.490) (xy 54.610 110.490)) (stroke (width 0) (type default)) (uuid "e914619b-b3a9-4db9-a41f-3249ab17125f"))
+(wire (pts (xy 64.770 110.490) (xy 99.060 110.490)) (stroke (width 0) (type default)) (uuid "c031eab0-1df0-4aaf-ad2a-36ba42f8c486"))
+(wire (pts (xy 99.060 110.490) (xy 99.060 90.170)) (stroke (width 0) (type default)) (uuid "9c5970ab-c1f2-4817-bd5c-172a22433122"))
+(wire (pts (xy 99.060 90.170) (xy 125.730 90.170)) (stroke (width 0) (type default)) (uuid "59e96671-b670-4544-93a0-4bcc27151ef6"))
+(label "BTN_MODE" (at 69.850 110.490 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5431a3a6-ee20-475a-a0c1-599fbf0cdb54"))
+(junction (at 36.830 110.490) (diameter 0) (color 0 0 0 0) (uuid "597e8246-056a-4b41-b5db-7dddc4c46cda"))
+(wire (pts (xy 36.830 62.230) (xy 36.830 77.470)) (stroke (width 0) (type default)) (uuid "db00ebe3-02fa-4b23-a874-d9096f659221"))
+(wire (pts (xy 36.830 77.470) (xy 36.830 95.250)) (stroke (width 0) (type default)) (uuid "eee7d371-9d5b-4de3-9ba2-b6b8691119bd"))
+(wire (pts (xy 36.830 95.250) (xy 36.830 110.490)) (stroke (width 0) (type default)) (uuid "8f6b3de5-bb71-4182-ad64-ca744d7bf946"))
+(wire (pts (xy 36.830 110.490) (xy 36.830 119.380)) (stroke (width 0) (type default)) (uuid "a2162bb9-2973-40f2-a9cd-534ec7c90112"))
+(symbol (lib_id "power:GND") (at 36.830 119.380 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9267f0d4-0b4d-425b-9ab8-8393b1791448")
+(property "Reference" "#PWR02" (at 36.830 127.000 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Value" "GND" (at 36.830 124.460 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "" (at 36.830 119.380 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 36.830 119.380 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "daaa0e31-2b4a-4230-8353-92f4d98d913e"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "#PWR02") (unit 1)))) )
+(wire (pts (xy 105.410 92.710) (xy 125.730 92.710)) (stroke (width 0) (type default)) (uuid "d0a600f4-f95c-46b1-b8ae-33c0cd5a826a"))
+(label "I2C0_SDA" (at 105.410 92.710 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b253ec27-95fd-46ba-ba04-4b86d3837b54"))
+(wire (pts (xy 105.410 95.250) (xy 125.730 95.250)) (stroke (width 0) (type default)) (uuid "a9350c6a-6cfc-4f82-ba49-480afd121ae7"))
+(label "I2C0_SCL" (at 105.410 95.250 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "49a7bf9a-7db7-4dda-a77d-31c9fdd5cdd5"))
+(symbol (lib_id "Connector_Generic:Conn_01x04") (at 242.570 78.740 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "45785e03-0eaf-4122-afc8-c2331d61e96f")
+(property "Reference" "J1" (at 242.570 68.580 0) (effects (font (size 1.27 1.27) )))
+(property "Value" "OLED  128 x 64" (at 242.570 71.755 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical" (at 242.570 78.740 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 242.570 78.740 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "d58968e9-c484-460d-95df-af5ee75c6b76"))
+(pin "2" (uuid "bbecdc65-ac49-4521-b036-089b37eefd38"))
+(pin "3" (uuid "1e7604a4-c56f-49bc-b479-84eeb1278a77"))
+(pin "4" (uuid "8b660337-0e4d-4e9c-be4f-d34db0ba3cac"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "J1") (unit 1)))) )
+(wire (pts (xy 204.470 76.200) (xy 237.490 76.200)) (stroke (width 0) (type default)) (uuid "27e69f2e-4476-4f62-bc4b-43058cddec6c"))
+(wire (pts (xy 204.470 76.200) (xy 204.470 88.900)) (stroke (width 0) (type default)) (uuid "95044fad-a7fa-4b7f-a0ed-3cb69ab30f38"))
+(symbol (lib_id "power:GND") (at 204.470 88.900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9181f88d-8a5c-4d98-852d-e21b2c9efaec")
+(property "Reference" "#PWR03" (at 204.470 96.520 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Value" "GND" (at 204.470 93.980 0) (effects (font (size 1.27 1.27) )))
+(property "Footprint" "" (at 204.470 88.900 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(property "Datasheet" "" (at 204.470 88.900 0) (effects (font (size 1.27 1.27) ) (hide yes)))
+(pin "1" (uuid "a5f5614c-ed2c-40f1-b9c2-6450d0258a1c"))
+(instances (project "Recall64" (path "/38c81ff0-0550-4a4f-9201-32e2342a8bd5" (reference "#PWR03") (unit 1)))) )
+(wire (pts (xy 214.630 78.740) (xy 237.490 78.740)) (stroke (width 0) (type default)) (uuid "0c1aa422-244c-4395-9f97-ab8608e23164"))
+(label "OLED_3V3" (at 214.630 78.740 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4bb6a20f-29d0-4cc0-9ee9-0b37fe5ee0b8"))
+(wire (pts (xy 214.630 81.280) (xy 237.490 81.280)) (stroke (width 0) (type default)) (uuid "47c7094c-9fb4-4ba8-a814-b3acc2966dbc"))
+(label "I2C0_SCL" (at 214.630 81.280 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2ebad75c-9772-45ba-8430-12fb4e02c06d"))
+(wire (pts (xy 214.630 83.820) (xy 237.490 83.820)) (stroke (width 0) (type default)) (uuid "1c980a07-135b-4286-86f8-5300996aae61"))
+(label "I2C0_SDA" (at 214.630 83.820 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "69b9a565-799b-4eeb-a5f2-278642bb2d8b"))
+(text "RECALL64" (exclude_from_sim no) (at 22.860 25.400 0) (effects (font (size 3.5 3.5) (bold yes)) (justify left)) (uuid "7ab4ced8-45ae-476e-b223-9bc98faf333d"))
+(text "Blindfold chess trainer     /     Controller and display" (exclude_from_sim no) (at 22.860 33.020 0) (effects (font (size 1.8 1.8) ) (justify left)) (uuid "500dafda-ba4e-4450-99a8-7c1895ec1b1f"))
+(text "PROTOTYPE     /     REV A" (exclude_from_sim no) (at 227.330 25.400 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left)) (uuid "c012df36-c7b6-4011-ac46-e8c50ae889ce"))
+(text "Firmware 0.4     /     USB power" (exclude_from_sim no) (at 227.330 33.020 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "3d05aa68-f412-4395-b4e7-afa7cf212ec3"))
+(polyline (pts (xy 22.860 40.640) (xy 100.330 40.640)) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "44e5a699-cc34-4d9a-8a20-9f8b68620595"))
+(text "01    Button inputs" (exclude_from_sim no) (at 22.860 45.720 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left)) (uuid "87d01337-286c-447d-9b0c-825b6e11ce71"))
+(polyline (pts (xy 107.950 40.640) (xy 187.960 40.640)) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "b711847f-803d-43df-9f5d-a618695b9c35"))
+(text "02    Microcontroller" (exclude_from_sim no) (at 107.950 45.720 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left)) (uuid "34c04cb3-f17d-4e2f-9bfb-8e321ecbb553"))
+(polyline (pts (xy 195.580 40.640) (xy 274.320 40.640)) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "ba8d08df-1f6a-4c18-8bec-18ac48468e3d"))
+(text "03    OLED interface" (exclude_from_sim no) (at 195.580 45.720 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left)) (uuid "190c1bf5-87f5-413f-be64-8d73e9040caf"))
+(text "Normally open switches" (exclude_from_sim no) (at 22.860 133.350 0) (effects (font (size 1.55 1.55) (bold yes)) (justify left)) (uuid "16dee138-3867-4fab-ae62-bf46633914e0"))
+(text "GP0 through GP3 use internal pull-ups." (exclude_from_sim no) (at 22.860 139.700 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "c319ba3d-45fb-4164-88ab-ad10f99aa528"))
+(text "Each press connects one input to ground." (exclude_from_sim no) (at 22.860 144.780 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "0607cf91-c21b-476e-8cdc-7a03cab0a21f"))
+(text "Firmware accepts a new press after all" (exclude_from_sim no) (at 22.860 149.860 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "3e7da78f-a235-4381-ae45-b73cbac70385"))
+(text "buttons are released for 10 ms." (exclude_from_sim no) (at 22.860 154.940 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "8644e6da-b2bb-454c-a58b-f42c4c2041b1"))
+(text "SSD1306    /    I2C address 0x3C" (exclude_from_sim no) (at 195.580 107.950 0) (effects (font (size 1.5 1.5) (bold yes)) (justify left)) (uuid "92d64c2a-fce8-4711-a7fa-e6705ac59f8d"))
+(text "J1 assumes a four-pin, 3.3 V module." (exclude_from_sim no) (at 195.580 114.300 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "404db10c-c9fa-4a57-bb2e-8a5ae11fe070"))
+(text "1  GND      2  VCC      3  SCL      4  SDA" (exclude_from_sim no) (at 195.580 120.650 0) (effects (font (size 1.4 1.4) (bold yes)) (justify left)) (uuid "29d222f4-0c0c-4689-a9b8-7e426c73346c"))
+(text "Check the actual module pin order and" (exclude_from_sim no) (at 195.580 128.270 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "78e22ddb-fd44-455f-9744-9c324df3ddc8"))
+(text "its I2C pull-ups before PCB layout." (exclude_from_sim no) (at 195.580 133.350 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "ace91b82-0496-4ed3-b6f5-b6276986d94b"))
+(text "Use the 3V3 output on Pico pin 36." (exclude_from_sim no) (at 195.580 142.240 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "dd560cdf-f2ca-48fe-acfc-45331b0ee149"))
+(text "USB power enters through the Pico." (exclude_from_sim no) (at 195.580 147.320 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "57202661-a7c4-4c90-b43c-ac270a01ad1a"))
+(polyline (pts (xy 22.860 163.830) (xy 172.720 163.830)) (stroke (width 0.3) (type default)) (fill (type none)) (uuid "cb9b5e0c-7248-47bc-9600-178bf3e7833b"))
+(text "Prototype checks" (exclude_from_sim no) (at 22.860 170.180 0) (effects (font (size 1.55 1.55) (bold yes)) (justify left)) (uuid "189174c6-764a-4189-abf2-96ca50b2bef4"))
+(text "Display    SDA to pin 6, SCL to pin 7, GND to pin 8. Use pin 3 for the button ground rail." (exclude_from_sim no) (at 22.860 176.530 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "2d996ee0-d23a-4834-9498-b719b9ef9423"))
+(text "Inputs      Verify one action per press. Confirm the last game stays excluded after restarting." (exclude_from_sim no) (at 22.860 182.880 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "f5554f5d-d923-4d50-a12d-b845ff429c53"))
+(text "Layout     Confirm switch dimensions, display orientation and USB access before routing." (exclude_from_sim no) (at 22.860 189.230 0) (effects (font (size 1.35 1.35) ) (justify left)) (uuid "1661fbc7-707e-47d9-8a39-7f16590c0007"))
+(sheet_instances (path "/" (page "1"))) )

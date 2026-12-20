@@ -1,0 +1,4 @@
+format,plies,move_bytes,bytes_per_ply,python_us_per_ply_best_of_3
+Null-terminated SAN,27918,112709,4.037,0.0297
+SAN dictionary,27918,63157,2.262,0.4087
+16-bit moves,27918,55836,2.0,10.9333

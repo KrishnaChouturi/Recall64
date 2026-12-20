@@ -1,0 +1,7 @@
+Reference,Quantity,Part,Checks
+A1,1,Raspberry Pi Pico H,Original RP2040 Pico with straight male headers
+A1 sockets,2,1 x 20 straight female header 2.54 mm pitch,17.78 mm between rows and solder tails fit 1.0 mm drills
+J1 socket,1,1 x 4 straight female header 2.54 mm pitch,Check solder tails fit 1.0 mm drills
+J1 display,1,3.3 V compatible 128 x 64 SSD1306 I2C module,0x3C and GND VCC SCL SDA left to right with display facing up and header at top
+SW1-SW4,4,Normally open through-hole tactile switch 6 mm nominal body,Confirm 6.5 x 4.5 mm pattern and paired contacts and 1.1 mm drills
+H1-H4,4,Optional M2.5 mounting hardware,2.7 mm non-plated holes on 67 mm square centers
