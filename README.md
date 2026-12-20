@@ -1,6 +1,6 @@
 # Recall64
 
-**Can you find checkmate if you never see the board?**
+**A Custom Chess Trainer**
 
 I built a pocket chess trainer around a Raspberry Pi Pico H. A tiny OLED shows one move at a time. I have to keep track of every piece in my head, find a tactic, then answer a question about the position I just imagined.
 
@@ -67,6 +67,6 @@ The checks rebuild the pack in a temporary folder and exercise the firmware on a
 
 ## Credits
 
-Project by **Krishna Chouturi**. I used AI assistance for code, design files, tests and documentation. The prototype photos are mine. The PCB views are KiCad renders.
+Project by **Krishna Chouturi**. I used AI assistance for code, design files, tests and documentation. The design files, tests, and documentation are mind. The prototype photos are mine. The PCB views are KiCad renders.
 
 Game data comes from [Lichess Broadcasts](https://database.lichess.org/#broadcast) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adapted game data and questions retain that license. Changes include excerpts, removal of names and annotations, normalized headers, engine analysis and generated questions. The [source index](data/sources.csv) links each exercise to its game and archive.
