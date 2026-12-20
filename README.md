@@ -1,8 +1,8 @@
 # Recall64
 
-**Black just took your queen. Can you see the mate in two without looking at a board?**
+**Custom Chess Trainer**
 
-I built a pocket chess trainer that never shows you the board. Press **Next** and a Raspberry Pi Pico H plays through a real game, one move at a time. When the screen stops, you have to find the tactic and remember where the pieces were.
+I designed a pocket chess trainer around a Raspberry Pi Pico H. Through KiCad, I created a custom PCB around it allowing for easy use. An OLED screen shows each move played. Players mentally track the board across three difficulty levels and pause at key moments to solve hidden tactics without ever seeing the chessboard. Built with C++, Python, KiCad, and a 3D-printed enclosure, the device is designed to strengthen blindfold visualization and working memory.
 
 [**Play in your browser**](https://krishnachouturi.github.io/recall64/) · [Run the Wokwi prototype](https://wokwi.com/projects/483855438262016001) · [Build your own](hardware/README.md) · [One-page overview](docs/Recall64.pdf)
 
@@ -97,6 +97,6 @@ The checks rebuild the pack in a temporary folder and exercise the firmware on a
 
 ## Credits
 
-Project by **Krishna Chouturi**. I used AI assistance with code and documentation. I photographed the working prototype. The PCB views are KiCad renders.
+Project by **Krishna Chouturi**. I used AI assistance for code. The design files, tests, and documentation are mine. The prototype photos are mine. The PCB views are KiCad renders.
 
 Game data comes from [Lichess Broadcasts](https://database.lichess.org/#broadcast) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adapted game data and questions retain that license. Changes include excerpts, removal of names and annotations, normalized headers, engine analysis and generated questions. The [source index](data/sources.csv) links each exercise to its game and archive.
