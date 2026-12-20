@@ -76,6 +76,16 @@ I tested the controls in Wokwi, wired them to a Pico H and a 128 × 64 OLED, the
 
 [Schematic](hardware/Recall64-Schematic.pdf) · [KiCad board](hardware/Recall64.kicad_pcb) · [Parts](hardware/Parts.csv) · [Electrical checks](results/erc.txt) · [Layout checks](results/drc.txt)
 
+## Finished product preview
+
+The black Rev A board replaces the breadboard and all those jumper wires. I designed it so I can solder the four buttons and three sockets to the PCB, then plug in the Pico H and OLED. If I ever break the screen, I can swap it without picking up the soldering iron again.
+
+I want to practice between tournament rounds without hunting for an outlet. For the next version, I plan to add a rechargeable battery and use a Pico W to download new game packs over Wi-Fi.
+
+<p align="center">
+  <img src="docs/images/rev-a-preview.webp" width="200" alt="Preview of the black Recall64 Rev A board with the Pico H, OLED showing Recall on Easy, and four labeled buttons">
+</p>
+
 ## What I’d build next
 
 **Assemble Rev A.** The breadboard works and KiCad’s checks passed. I still need to solder the board, test the buttons and USB access in the 3D-printed enclosure, and check that game history survives repeated power cycles.
